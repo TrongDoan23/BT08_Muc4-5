@@ -1,0 +1,47 @@
+type Product {
+    productId: ID!
+    productName: String!
+    quantity: Int
+    unitPrice: Float
+    images: String
+    description: String
+    discount: Float
+    status: Int
+    category: Category
+}
+
+type ProductPage {
+    content: [Product]
+    number: Int
+    totalPages: Int
+    totalElements: Int
+}
+
+input ProductInput {
+    productId: ID
+    productName: String!
+    quantity: Int!
+    unitPrice: Float!
+    images: String
+    description: String!
+    discount: Float
+    status: Int
+    categoryId: ID!
+}
+
+extend type Query {
+    products: [Product]
+    productById(id: ID!): Product
+    # trang home: tất cả product giá từ thấp đến cao
+    productsByPriceAsc: [Product]
+    # trang home: tất cả product của 1 category
+    productsByCategoryId(categoryId: ID!): [Product]
+    # tìm kiếm + phân trang (page bắt đầu từ 0)
+    productsPage(name: String, page: Int!, size: Int!): ProductPage
+}
+
+extend type Mutation {
+    createProduct(product: ProductInput): Product
+    updateProduct(product: ProductInput): Product
+    deleteProductById(id: ID!): Product
+}

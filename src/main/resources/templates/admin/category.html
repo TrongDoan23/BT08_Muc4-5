@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Category - AJAX REST')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container">
+  <h3>Danh sách Category <small class="text-muted fs-6">(AJAX + RESTful API)</small></h3>
+  <p><button class="btn btn-success" onclick="showCreateNewCategoryModal()"><i class="fas fa-plus me-2"></i>Thêm Category Ajax</button></p>
+  <table class="table table-striped table-responsive align-middle">
+    <thead class="thead-inverse"><tr><th>Id</th><th>Icon</th><th>Name</th><th>Actions</th></tr></thead>
+    <tbody id="tbCategory"></tbody>
+  </table>
+</div>
+
+<!-- Modal thêm -->
+<div class="modal" tabindex="-1" id="createCategoryModal">
+  <div class="modal-dialog"><div class="modal-content">
+    <form id="addCategory" method="post" onsubmit="return false;" enctype="multipart/form-data">
+      <div class="modal-header"><h5 class="modal-title">Add Category</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label" for="new_categoryname">Category Name</label>
+          <input type="text" class="form-control" id="new_categoryname" name="categoryName" required></div>
+        <div class="mb-3"><label class="form-label" for="new_icon">Icon</label>
+          <input type="file" class="form-control" id="new_icon" name="icon" accept="image/*"></div>
+        <button type="submit" class="btn btn-primary w-100">Add</button>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button></div>
+    </form>
+  </div></div>
+</div>
+
+<!-- Modal cập nhật -->
+<div class="modal" tabindex="-1" id="updateCategoryInfoModal">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Update Category</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="card"><div class="card-header"><h6 class="mb-0"><i class="far fa-address-card me-1"></i>Category</h6></div>
+        <div class="card-body pb-0"><p id="updateCategoryInfoModalId"></p><p id="updateCategoryInfoModalName"></p><p id="updateCategoryInfoModalIcon"></p></div></div>
+      <div class="card mt-2"><div class="card-header"><h6 class="mb-0"><i class="far fa-address-card me-1"></i>Update Category</h6></div>
+        <div class="card-body">
+          <form id="updateCategory" method="post" onsubmit="return false;" enctype="multipart/form-data">
+            <div class="mb-3"><label class="form-label" for="categoryName_up">Category Name</label>
+              <input type="text" class="form-control" id="categoryName_up" name="categoryName" required></div>
+            <div class="mb-3"><label class="form-label" for="icon_up">Icon</label>
+              <input type="file" class="form-control" id="icon_up" name="icon" accept="image/*"></div>
+            <input type="hidden" id="categoryId_up" name="categoryId">
+            <button type="submit" class="btn btn-primary w-100">Cập nhật</button>
+          </form>
+        </div></div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button></div>
+  </div></div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script src="/js/category-ajax.js"></script>
+</body>
+</html>

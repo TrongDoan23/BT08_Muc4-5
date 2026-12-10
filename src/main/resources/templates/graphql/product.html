@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Product - GraphQL')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container">
+  <h3>Quản lý Product <small class="text-muted fs-6">(GraphQL + AJAX, tìm kiếm, phân trang)</small></h3>
+  <div class="d-flex justify-content-between mb-3">
+    <div class="input-group w-50">
+      <input id="keyword" class="form-control" placeholder="Tìm theo tên...">
+      <button class="btn btn-primary" id="btnSearch"><i class="fa fa-search"></i> Tìm</button>
+    </div>
+    <button class="btn btn-success" onclick="openAdd()"><i class="fas fa-plus me-2"></i>Thêm Product</button>
+  </div>
+  <table class="table table-bordered align-middle">
+    <thead class="table-light"><tr><th>ID</th><th>Ảnh</th><th>Tên</th><th>SL</th><th>Đơn giá</th><th>Giảm</th><th>Loại</th><th>TT</th><th style="width:130px">Actions</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <ul class="pagination" id="pager"></ul>
+</div>
+
+<div class="modal" tabindex="-1" id="formModal">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="modalTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="productId">
+      <div class="mb-2"><label class="form-label">Tên sản phẩm</label><input id="productName" class="form-control"></div>
+      <div class="row">
+        <div class="col mb-2"><label class="form-label">Số lượng</label><input id="quantity" type="number" min="0" class="form-control"></div>
+        <div class="col mb-2"><label class="form-label">Đơn giá</label><input id="unitPrice" type="number" min="0" class="form-control"></div>
+        <div class="col mb-2"><label class="form-label">Giảm giá (%)</label><input id="discount" type="number" min="0" value="0" class="form-control"></div>
+      </div>
+      <div class="row">
+        <div class="col mb-2"><label class="form-label">Category</label><select id="categoryId" class="form-select"></select></div>
+        <div class="col mb-2"><label class="form-label">Trạng thái</label>
+          <select id="status" class="form-select"><option value="1">Đang bán</option><option value="0">Ngừng bán</option></select></div>
+      </div>
+      <div class="mb-2"><label class="form-label">Mô tả</label><textarea id="description" class="form-control" rows="2"></textarea></div>
+      <div class="mb-2"><label class="form-label">Ảnh</label><input id="images" type="file" accept="image/*" class="form-control"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" onclick="save()">Lưu</button></div>
+  </div></div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script src="/js/product-gql.js"></script>
+</body>
+</html>

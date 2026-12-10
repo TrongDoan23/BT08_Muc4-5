@@ -1,0 +1,32 @@
+type Category {
+    categoryId: ID!
+    categoryName: String!
+    icon: String
+}
+
+type CategoryPage {
+    content: [Category]
+    number: Int
+    totalPages: Int
+    totalElements: Int
+}
+
+input CategoryInput {
+    categoryId: ID
+    categoryName: String!
+    icon: String
+}
+
+type Query {
+    categories: [Category]
+    categoryById(id: ID!): Category
+    categoriesByName(name: String!): [Category]
+    # tìm kiếm + phân trang (page bắt đầu từ 0)
+    categoriesPage(name: String, page: Int!, size: Int!): CategoryPage
+}
+
+type Mutation {
+    createCategory(category: CategoryInput): Category
+    updateCategory(category: CategoryInput): Category
+    deleteCategoryById(id: ID!): Category
+}

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trang chủ')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container">
+  <h3 class="mb-3">Sản phẩm <small class="text-muted fs-6">(giá từ thấp đến cao, dữ liệu lấy bằng GraphQL + AJAX)</small></h3>
+  <div id="catBar" class="mb-4 d-flex flex-wrap gap-2"></div>
+  <div id="products" class="row g-3"></div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script src="/js/home.js"></script>
+</body>
+</html>

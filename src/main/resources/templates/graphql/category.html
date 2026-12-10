@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Category - GraphQL')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container">
+  <h3>Quản lý Category <small class="text-muted fs-6">(GraphQL + AJAX, tìm kiếm, phân trang)</small></h3>
+  <div class="d-flex justify-content-between mb-3">
+    <div class="input-group w-50">
+      <input id="keyword" class="form-control" placeholder="Tìm theo tên...">
+      <button class="btn btn-primary" id="btnSearch"><i class="fa fa-search"></i> Tìm</button>
+    </div>
+    <button class="btn btn-success" onclick="openAdd()"><i class="fas fa-plus me-2"></i>Thêm Category</button>
+  </div>
+  <table class="table table-bordered align-middle">
+    <thead class="table-light"><tr><th>ID</th><th>Icon</th><th>Tên</th><th style="width:130px">Actions</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <ul class="pagination" id="pager"></ul>
+</div>
+
+<div class="modal" tabindex="-1" id="formModal">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="modalTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="categoryId">
+      <div class="mb-3"><label class="form-label">Tên Category</label><input id="categoryName" class="form-control"></div>
+      <div class="mb-3"><label class="form-label">Icon</label><input id="icon" type="file" accept="image/*" class="form-control"></div>
+      <img id="preview" height="60" class="d-none" alt="">
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" onclick="save()">Lưu</button></div>
+  </div></div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script src="/js/category-gql.js"></script>
+</body>
+</html>
